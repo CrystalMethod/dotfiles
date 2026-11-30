@@ -31,7 +31,7 @@ ripgrep = "16.0.0"
 rtk = "v1.3.0"
 television = "0.15.9"
 uv = "0.13.10"
-workmux = "0.1.284"
+workmux = "0.1.285"
 
 # Aqua tools
 "aqua:joshmedeski/sesh" = { version = "2.34.0", os = ["macos", "linux"] }
