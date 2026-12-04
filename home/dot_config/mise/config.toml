@@ -10,7 +10,7 @@ VISUAL = "nvim"
 [tools]
 
 # CLI tools
-age = "1.3.2"
+age = "1.4.0"
 bat = "0.27.0"
 biome = "2.6.5"
 bun = "1.4.5"
