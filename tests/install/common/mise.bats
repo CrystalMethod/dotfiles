@@ -283,7 +283,7 @@ EOF
 }
 
 @test "[common] mise config pins a valid http:jdtls tool" {
-    local block version sha256
+    local block version checksum
 
     [ -f "${REPO_MISE_CONFIG_PATH}" ]
 
@@ -299,7 +299,7 @@ EOF
     [[ "${block}" == *"jdt-language-server-${version}-"* ]]
 
     # A checksum is required so the mise http backend verifies the download.
-    [[ "${block}" =~ sha256[[:space:]]*=[[:space:]]*\"([0-9a-f]{64})\" ]]
-    sha256="${BASH_REMATCH[1]}"
-    [ "${#sha256}" -eq 64 ]
+    [[ "${block}" =~ checksum[[:space:]]*=[[:space:]]*\"sha256:([0-9a-f]{64})\" ]]
+    checksum="${BASH_REMATCH[1]}"
+    [ "${#checksum}" -eq 64 ]
 }
