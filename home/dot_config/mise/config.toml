@@ -42,10 +42,12 @@ workmux = "0.1.286"
 java = "temurin-25"
 node = "lts"
 
+"github:openjavaformat/open-java-format" = { version = "21.1.4", matching = "^open-java-format-", rename_exe = "open-java-format" }
+
 # npm packages
 "npm:yaml-language-server" = "2.0.0"
 
 [tools."http:jdtls"]
-version = "1.58.0"
-url = "https://download.eclipse.org/jdtls/milestones/1.58.0/jdt-language-server-1.58.0-202604151538.tar.gz"
-sha256 = "2a5bbe55ec91b4325392050dc422cead3220a2459b3766be35e1fff45b4a50d9"
+version = "1.64.0"
+url = "https://download.eclipse.org/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz"
+sha256 = "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd"
