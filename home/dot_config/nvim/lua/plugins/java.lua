@@ -32,7 +32,14 @@ local function mise_java_runtimes()
 end
 
 local function lombok_agent()
-  local candidates = { vim.fn.expand("$MASON/share/jdtls/lombok.jar") }
+  local candidates = {}
+
+  local mise_lombok = vim.fn.systemlist({ "mise", "where", "http:lombok" })[1]
+  if mise_lombok then
+    table.insert(candidates, mise_lombok .. "/lombok.jar")
+  end
+
+  table.insert(candidates, vim.fn.expand("$MASON/share/jdtls/lombok.jar"))
 
   local maven_jars = vim.fn.glob(vim.fn.expand("~/.m2/repository/org/projectlombok/lombok/*/lombok-*.jar"), false, true)
   vim.list_extend(candidates, maven_jars)
@@ -47,6 +54,16 @@ local function lombok_agent()
 end
 
 return {
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        jdtls = {
+          mason = false,
+        },
+      },
+    },
+  },
   {
     "mfussenegger/nvim-jdtls",
     opts = function(_, opts)
