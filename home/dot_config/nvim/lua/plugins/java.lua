@@ -48,6 +48,16 @@ end
 
 return {
   {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        jdtls = {
+          mason = false,
+        },
+      },
+    },
+  },
+  {
     "mfussenegger/nvim-jdtls",
     opts = function(_, opts)
       local cmd = { vim.fn.exepath("jdtls") }
