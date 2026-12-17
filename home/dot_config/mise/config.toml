@@ -30,7 +30,7 @@ opencode = "1.19.6"
 ripgrep = "16.0.0"
 rtk = "v1.4.0"
 television = "0.15.9"
-uv = "0.13.16"
+uv = "0.13.17"
 workmux = "0.1.288"
 
 # Aqua tools
