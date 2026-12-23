@@ -43,7 +43,7 @@ java = "temurin-25"
 node = "lts"
 
 [tools."github:openjavaformat/open-java-format"]
-version = "21.1.4"
+version = "21.2.0"
 
 [tools."github:openjavaformat/open-java-format".platforms]
 macos-arm64 = { asset_pattern = "open-java-format-macos_aarch64", rename_exe = "open-java-format" }
