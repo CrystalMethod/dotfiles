@@ -27,7 +27,8 @@ into `$HOME` on `chezmoi apply`.
   shared templates, unless the shared template branches on OS via Go templates.
 - Never commit plaintext secrets. Sensitive files use age encryption
   (`*.age`). On CI (`--no-tty`), drop encrypted targets from chezmoi control
-  because decryption needs a TTY.
+  because decryption needs a TTY. The repo's age identity/recipient is the
+  post-quantum hybrid key in `home/.chezmoi.yaml.tmpl` (`~/.config/age/key-pq.txt`).
 - Bundled fonts ship as age-encrypted sources per platform, each mapping
   directly to the platform font directory: macOS `home/Library/Fonts/`
   → `~/Library/Fonts/`, Linux `home/private_dot_local/share/fonts/` →
