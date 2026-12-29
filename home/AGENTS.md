@@ -13,7 +13,9 @@ into `$HOME` on `chezmoi apply`.
   chezmoi during apply, grouped per OS (`common/`, `linux/`, `macos/`).
 - `home/.chezmoitemplates/` — cross-platform templates (e.g. the rbw config).
 - `home/dot_config/` — rendered app configs (`exact_shell`, `ghostty`, `git`, `mise`, `rbw`, `fnox`, `television`).
-- `home/private_dot_ssh/` — SSH keys; private/encrypted files (`*.age`).
+- No SSH-key sources in the tree: the GitHub SSH identity lives in the
+  Bitwarden vault, and the Bitwarden SSH agent serves it (no private keys
+  on hosts).
 - `home/private_dot_local/share/fonts/` — age-encrypted Linux fonts
   (`encrypted_*.ttf.age`), decrypted to `~/.local/share/fonts/`.
 - `home/Library/` — macOS app configs and bundled fonts (`Application
