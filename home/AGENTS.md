@@ -13,7 +13,9 @@ into `$HOME` on `chezmoi apply`.
   chezmoi during apply, grouped per OS (`common/`, `linux/`, `macos/`).
 - `home/.chezmoitemplates/` — cross-platform templates (e.g. the rbw config).
 - `home/dot_config/` — rendered app configs (`exact_shell`, `ghostty`, `git`, `mise`, `rbw`, `fnox`, `television`).
-- `home/private_dot_ssh/` — SSH keys; private/encrypted files (`*.age`).
+- No SSH-key sources in the tree: the GitHub SSH identity lives in the
+  Bitwarden vault, and the Bitwarden SSH agent serves it (no private keys
+  on hosts).
 - `home/private_dot_local/share/fonts/` — age-encrypted Linux fonts
   (`encrypted_*.ttf.age`), decrypted to `~/.local/share/fonts/`.
 - `home/Library/` — macOS app configs and bundled fonts (`Application
@@ -27,7 +29,8 @@ into `$HOME` on `chezmoi apply`.
   shared templates, unless the shared template branches on OS via Go templates.
 - Never commit plaintext secrets. Sensitive files use age encryption
   (`*.age`). On CI (`--no-tty`), drop encrypted targets from chezmoi control
-  because decryption needs a TTY.
+  because decryption needs a TTY. The repo's age identity/recipient is the
+  post-quantum hybrid key in `home/.chezmoi.yaml.tmpl` (`~/.config/age/key-pq.txt`).
 - Bundled fonts ship as age-encrypted sources per platform, each mapping
   directly to the platform font directory: macOS `home/Library/Fonts/`
   → `~/Library/Fonts/`, Linux `home/private_dot_local/share/fonts/` →
