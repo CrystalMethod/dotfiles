@@ -5,7 +5,7 @@
   "identity_url": null,
   "ui_url": null,
   "notifications_url": null,
-  "lock_timeout": 3600,
+  "lock_timeout": 86400,
   "sync_interval": 3600,
 {{- $pinentry := "pinentry" }}
 {{- if eq .chezmoi.os "linux" }}
