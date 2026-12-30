@@ -27,7 +27,10 @@ target files into `$HOME`.
   node = "lts"
   ```
 - **Encrypted secrets** — `age`-encrypted files (separate from the public
-  source) for sensitive configuration.
+  source) for sensitive configuration. All `.age` files use the repo's
+  post-quantum hybrid recipient (ML-KEM-768 + X25519, `age1pq...`, see
+  `age` settings in `home/.chezmoi.yaml.tmpl`); decrypting identity:
+  `~/.config/age/key-pq.txt`.
 - **Bundled paid fonts** — commercial fonts (e.g. MonoLisa) ship as
   `age`-encrypted sources; chezmoi decrypts them straight into the platform
   font directory on every apply (macOS `~/Library/Fonts`, Linux/WSL2
