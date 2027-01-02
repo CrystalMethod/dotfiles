@@ -35,6 +35,7 @@ workmux = "0.1.290"
 
 # Aqua tools
 "aqua:joshmedeski/sesh" = { version = "2.39.0", os = ["macos", "linux"] }
+"aqua:ast-grep/ast-grep" = "0.51.4"
 
 "forgejo:gitea/tea" = { version = "v0.16.0", api_url = "https://gitea.com/api/v1" }
 

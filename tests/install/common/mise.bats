@@ -303,3 +303,7 @@ EOF
     checksum="${BASH_REMATCH[1]}"
     [ "${#checksum}" -eq 64 ]
 }
+
+@test "[common] mise config pins ast-grep from its Aqua package" {
+    grep -Fq '"aqua:ast-grep/ast-grep" = "0.51.4"' "${REPO_MISE_CONFIG_PATH}"
+}
