@@ -51,8 +51,8 @@ into `$HOME` on `chezmoi apply`.
 - `home/Brewfile` declares Homebrew packages; the common
   `run_onchange_after` hook runs `brew bundle install --no-upgrade` when its
   contents change. The Brewfile must stay ignored as a home-directory target.
-- Use the `raine/chasm/chasm` cask on Apple Silicon macOS; macOS casks install
-  into `~/Applications`.
+- Use the `raine/chasm/chasm` cask on Apple Silicon macOS. User mode places
+  macOS casks in `~/Applications`; privileged mode keeps Homebrew's default.
 - DOX docs are repo tooling, never applied to `$HOME`: `home/.chezmoiignore`
   ignores `**/AGENTS.md`.
 

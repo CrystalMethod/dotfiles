@@ -1,6 +1,6 @@
 # Brewfile hash is included in the chezmoi run_onchange hook.
 
-if OS.mac?
+if OS.mac? && ENV["CHEZMOI_MODE"] == "user"
   cask_args appdir: "#{ENV.fetch("HOME")}/Applications"
 end
 

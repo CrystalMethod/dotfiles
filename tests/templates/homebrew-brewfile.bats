@@ -23,7 +23,8 @@ bats_require_minimum_version 1.5.0
     grep -Fq 'if OS.mac? && Hardware::CPU.arm?' "${brewfile}"
 }
 
-@test "[homebrew] Brewfile casks retain the user's Applications directory" {
+@test "[homebrew] Brewfile uses ~/Applications only in chezmoi user mode" {
+    grep -Fq 'if OS.mac? && ENV["CHEZMOI_MODE"] == "user"' home/Brewfile
     grep -Fq 'cask_args appdir: "#{ENV.fetch("HOME")}/Applications"' home/Brewfile
 }
 
@@ -31,6 +32,7 @@ bats_require_minimum_version 1.5.0
     local hook="home/.chezmoiscripts/common/run_onchange_after_10-install-homebrew-bundle.sh.tmpl"
 
     grep -Fq 'include "Brewfile" | sha256sum' "${hook}"
+    grep -Fq 'export CHEZMOI_MODE={{ .mode | quote }}' "${hook}"
     grep -Fq 'install_brew_bundle' "${hook}"
     grep -Fq 'joinPath .chezmoi.sourceDir "Brewfile"' "${hook}"
     grep -Fq 'Brewfile' home/.chezmoiignore

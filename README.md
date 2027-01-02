@@ -116,8 +116,8 @@ platforms:
   including platform-specific entries. Its `run_onchange` hook runs
   `brew bundle install --no-upgrade` when the Brewfile changes, installing
   missing dependencies without routinely upgrading installed packages. The
-  Brewfile installs `raine/chasm/chasm` on Apple Silicon macOS and targets
-  `~/Applications` for casks.
+  Brewfile installs `raine/chasm/chasm` on Apple Silicon macOS. User mode
+  targets `~/Applications` for casks; privileged mode keeps Homebrew's default.
 - `install/common/brew.sh` — `install_brew_bundle`: checks that Homebrew is
   available and installs the Brewfile dependencies.
 - `install/common/mise.sh` — `ensure_mise_min_version` / `install_mise`:
