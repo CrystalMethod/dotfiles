@@ -10,8 +10,11 @@ if OS.mac? && Hardware::CPU.arm?
   cask "raine/chasm/chasm"
 end
 
+if OS.mac?
+  cask "ghostty"
+end
+
 # Shared formulae.
-brew "ghostty"
 brew "rbw"
 brew "tmux"
 
@@ -26,7 +29,6 @@ if OS.mac?
   brew "pinentry-mac"
 
   # macOS-only optional formulae.
-  brew "ast-grep"
   brew "bash"
   brew "colima"
   brew "docker"

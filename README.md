@@ -116,8 +116,9 @@ platforms:
   including platform-specific entries. Its `run_onchange` hook runs
   `brew bundle install --no-upgrade` when the Brewfile changes, installing
   missing dependencies without routinely upgrading installed packages. The
-  Brewfile installs `raine/chasm/chasm` on Apple Silicon macOS. User mode
-  targets `~/Applications` for casks; privileged mode keeps Homebrew's default.
+  Brewfile installs Ghostty as a macOS cask and `raine/chasm/chasm` on Apple
+  Silicon. User mode targets `~/Applications` for casks; privileged mode keeps
+  Homebrew's default. mise pins ast-grep through its Aqua backend.
 - `install/common/brew.sh` — `install_brew_bundle`: checks that Homebrew is
   available and installs the Brewfile dependencies.
 - `install/common/mise.sh` — `ensure_mise_min_version` / `install_mise`:

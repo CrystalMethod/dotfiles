@@ -2,12 +2,14 @@
 
 bats_require_minimum_version 1.5.0
 
-@test "[homebrew] Brewfile covers every legacy formula and preserves platform conditions" {
+@test "[homebrew] Brewfile retains legacy formulae and removes migrated tools" {
     local brewfile="home/Brewfile"
 
-    for formula in ghostty rbw tmux cmake git gpg vim zsh pinentry-mac ast-grep bash colima docker docker-buildx docker-compose openjdk@21; do
+    for formula in rbw tmux cmake git gpg vim zsh pinentry-mac bash colima docker docker-buildx docker-compose openjdk@21; do
         grep -Fq "brew \"${formula}\"" "${brewfile}"
     done
+    ! grep -Fq 'brew "ghostty"' "${brewfile}"
+    ! grep -Fq 'brew "ast-grep"' "${brewfile}"
     grep -Fq 'if OS.mac?' "${brewfile}"
     grep -Fq 'brew "pinentry-mac"' "${brewfile}"
     grep -Fq 'brew "openjdk@21"' "${brewfile}"
@@ -21,6 +23,8 @@ bats_require_minimum_version 1.5.0
     [ "${first_cask}" = '  cask "raine/chasm/chasm"' ]
     grep -Fq 'tap "raine/chasm"' "${brewfile}"
     grep -Fq 'if OS.mac? && Hardware::CPU.arm?' "${brewfile}"
+    grep -Fq 'if OS.mac?' "${brewfile}"
+    grep -Fq 'cask "ghostty"' "${brewfile}"
 }
 
 @test "[homebrew] Brewfile uses ~/Applications only in chezmoi user mode" {
