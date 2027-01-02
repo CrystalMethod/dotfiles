@@ -112,16 +112,18 @@ mise-managed tools with the pinned versions in the mise config.
 The `run_*` chezmoi scripts reference the `install/` scripts shared across
 platforms:
 
-- `install/common/brew.sh` — `install_brew_packages`: installs missing
-  Homebrew packages with `brew install --force` (not a no-op in CI).
+- `home/Brewfile` — source of truth for all Homebrew formulae and casks,
+  including platform-specific entries. Its `run_onchange` hook runs
+  `brew bundle install --no-upgrade` when the Brewfile changes, installing
+  missing dependencies without routinely upgrading installed packages. The
+  Brewfile installs `raine/chasm/chasm` on Apple Silicon macOS and targets
+  `~/Applications` for casks.
+- `install/common/brew.sh` — `install_brew_bundle`: checks that Homebrew is
+  available and installs the Brewfile dependencies.
 - `install/common/mise.sh` — `ensure_mise_min_version` / `install_mise`:
   installs or updates the standalone `mise` binary and runs `mise install`.
 - `install/macos/common/command_line_tool.sh` — triggers the Xcode Command
   Line Tools installer with a TTY guard.
-- `install/macos/common/dependencies.sh`, `install/ubuntu/common/dependencies.sh`
-  — essential Homebrew packages per OS.
-- `install/common/misc.sh`, `install/macos/common/misc.sh` — optional
-  Homebrew packages (`ghostty`, `rbw`, `tmux` on all platforms, extras for macOS).
 - `install/common/fonts.sh` — refreshes the fontconfig cache for the bundled
   fonts on Linux/WSL2 (see "Bundled paid fonts" below).
 

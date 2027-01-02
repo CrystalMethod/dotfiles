@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+# Brewfile checksum: {{ include "Brewfile" | sha256sum }}
+{{ include "../install/common/brew.sh" }}
+
+install_brew_bundle {{ joinPath .chezmoi.sourceDir "Brewfile" | quote }}

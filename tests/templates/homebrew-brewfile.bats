@@ -1,0 +1,39 @@
+#!/usr/bin/env bats
+
+bats_require_minimum_version 1.5.0
+
+@test "[homebrew] Brewfile covers every legacy formula and preserves platform conditions" {
+    local brewfile="home/Brewfile"
+
+    for formula in ghostty rbw tmux cmake git gpg vim zsh pinentry-mac ast-grep bash colima docker docker-buildx docker-compose openjdk@21; do
+        grep -Fq "brew \"${formula}\"" "${brewfile}"
+    done
+    grep -Fq 'if OS.mac?' "${brewfile}"
+    grep -Fq 'brew "pinentry-mac"' "${brewfile}"
+    grep -Fq 'brew "openjdk@21"' "${brewfile}"
+}
+
+@test "[homebrew] Chasm is the first cask and is restricted to Apple Silicon macOS" {
+    local brewfile="home/Brewfile"
+    local first_cask
+    first_cask="$(grep -m1 -E '^[[:space:]]*cask ' "${brewfile}")"
+
+    [ "${first_cask}" = '  cask "raine/chasm/chasm"' ]
+    grep -Fq 'tap "raine/chasm"' "${brewfile}"
+    grep -Fq 'if OS.mac? && Hardware::CPU.arm?' "${brewfile}"
+}
+
+@test "[homebrew] Brewfile casks retain the user's Applications directory" {
+    grep -Fq 'cask_args appdir: "#{ENV.fetch("HOME")}/Applications"' home/Brewfile
+}
+
+@test "[homebrew] bundle hook reruns when Brewfile changes and skips upgrades" {
+    local hook="home/.chezmoiscripts/common/run_onchange_after_10-install-homebrew-bundle.sh.tmpl"
+
+    grep -Fq 'include "Brewfile" | sha256sum' "${hook}"
+    grep -Fq 'install_brew_bundle' "${hook}"
+    grep -Fq 'joinPath .chezmoi.sourceDir "Brewfile"' "${hook}"
+    grep -Fq 'Brewfile' home/.chezmoiignore
+    [ ! -e home/.chezmoiscripts/macos/run_once_before_50-install-dependencies.sh.tmpl ]
+    [ ! -e home/.chezmoiscripts/linux/run_once_before_50-install-dependencies.sh.tmpl ]
+}

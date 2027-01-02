@@ -12,7 +12,9 @@ the primary regression guard for installer behavior and rendered template output
   - `tests/install/common/` — shared installer tests (`mise.bats`, `brew.bats`).
   - `tests/install/macos/` — macOS installer tests (`common/`, `arm64/`).
   - `tests/install/ubuntu/` — Ubuntu/WSL2 installer tests (`common/`, WSL2 suite).
-- `tests/templates/` — template rendering tests (`dot_zprofile.bats`, `linux-homebrew.bats`, `rbw.bats`).
+- `tests/templates/` — template rendering and source-structure tests
+  (`dot_zprofile.bats`, `homebrew-brewfile.bats`, `linux-homebrew.bats`,
+  `rbw.bats`).
 - `tests/shell/` — shell startup file behaviour tests (`dot_zshenv.bats`).
 
 ## Local Contracts
