@@ -1,0 +1,36 @@
+# Brewfile hash is included in the chezmoi run_onchange hook.
+
+if OS.mac? && ENV["CHEZMOI_MODE"] == "user"
+  cask_args appdir: "#{ENV.fetch("HOME")}/Applications"
+end
+
+if OS.mac? && Hardware::CPU.arm?
+  # Chasm's cask is currently available only for Apple Silicon.
+  tap "raine/chasm"
+  cask "raine/chasm/chasm"
+end
+
+# Shared formulae.
+brew "ghostty"
+brew "rbw"
+brew "tmux"
+
+# Essential command-line tools shared by macOS and Linux.
+brew "cmake"
+brew "git"
+brew "gpg"
+brew "vim"
+brew "zsh"
+
+if OS.mac?
+  brew "pinentry-mac"
+
+  # macOS-only optional formulae.
+  brew "ast-grep"
+  brew "bash"
+  brew "colima"
+  brew "docker"
+  brew "docker-buildx"
+  brew "docker-compose"
+  brew "openjdk@21"
+end

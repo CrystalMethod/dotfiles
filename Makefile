@@ -13,4 +13,4 @@ format:
 
 .PHONY: lint
 lint:
-	shellcheck -x install/common/*.sh install/macos/common/*.sh install/macos/arm64/*.sh install/ubuntu/common/*.sh scripts/*.sh
+	find install scripts -type f -name '*.sh' -print0 | xargs -0 shellcheck -x

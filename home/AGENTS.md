@@ -11,6 +11,8 @@ into `$HOME` on `chezmoi apply`.
 - All dotfile/configuration source and templates live under `home/`.
 - `home/.chezmoiscripts/` — `run_once_*` / `run_after_*` scripts executed by
   chezmoi during apply, grouped per OS (`common/`, `linux/`, `macos/`).
+- `home/Brewfile` — Homebrew formulae and macOS casks; ignored as a target and
+  consumed by the checksum-triggered bundle hook.
 - `home/.chezmoitemplates/` — cross-platform templates (e.g. the rbw config).
 - `home/dot_config/` — rendered app configs (`exact_shell`, `ghostty`, `git`, `mise`, `rbw`, `fnox`, `television`).
 - No SSH-key sources in the tree: the GitHub SSH identity lives in the
@@ -46,6 +48,11 @@ into `$HOME` on `chezmoi apply`.
   `mise activate` stays in `dot_zprofile.tmpl` for interactive login shells.
 - Linux privileged setup installs Homebrew at `/home/linuxbrew/.linuxbrew`;
   user mode uses `~/.homebrew`.
+- `home/Brewfile` declares Homebrew packages; the common
+  `run_onchange_after` hook runs `brew bundle install --no-upgrade` when its
+  contents change. The Brewfile must stay ignored as a home-directory target.
+- Use the `raine/chasm/chasm` cask on Apple Silicon macOS. User mode places
+  macOS casks in `~/Applications`; privileged mode keeps Homebrew's default.
 - DOX docs are repo tooling, never applied to `$HOME`: `home/.chezmoiignore`
   ignores `**/AGENTS.md`.
 

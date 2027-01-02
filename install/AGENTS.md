@@ -9,7 +9,7 @@ them during bootstrap.
 ## Ownership
 
 - `install/common/` — OS-agnostic install helpers (`brew.sh`, `mise.sh`,
-  `misc.sh`, `fonts.sh`, `wsl2.sh`).
+  `fonts.sh`, `wsl2.sh`).
 - `install/macos/` — macOS-specific installers:
   - `install/macos/common/` — shared across Apple Silicon and Intel.
   - `install/macos/arm64/` — Apple Silicon.
@@ -20,8 +20,9 @@ them during bootstrap.
 - Scripts must be POSIX-sh / bash and pass `shellcheck -x`.
 - Failures must propagate: an aborted install (e.g. `install_mise || return 1`)
   aborts the setup instead of continuing with a missing tool.
-- Scripts must be idempotent where reasonable (brew `install --force` for
-  missing packages is intentional; see `install/common/brew.sh`).
+- `install/common/brew.sh` installs the source-tree Brewfile with
+  `brew bundle install --no-upgrade`; `home/Brewfile` owns package declarations.
+- Scripts must be idempotent where reasonable.
 - Guard interactive behavior (TTY prompts, sudo) behind a TTY/CI check so
   automated installs never hang.
 

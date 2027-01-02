@@ -9,5 +9,8 @@ Library/Application Support/rbw
 .local/share/fonts
 {{- end }}
 
+# Brewfile is consumed directly from the chezmoi source directory.
+Brewfile
+
 # DOX docs: repo tooling only, never applied to $HOME
 **/AGENTS.md
